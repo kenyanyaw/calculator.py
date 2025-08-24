@@ -523,3 +523,452 @@ function updateWinnerStats() {
         }, 30000); // Update every 30 seconds
     }
 }
+
+
+
+//SCRIPT FOR TERMS AND CONDITION
+// TatuMzuka Terms & Conditions Interactive JavaScript
+
+class TatuMzukaTerms {
+    constructor() {
+        this.init();
+    }
+
+    init() {
+        this.setupMobileMenu();
+        this.setupScrollAnimations();
+        this.setupNavbarEffects();
+        this.setupSectionAnimations();
+        this.setupInteractiveElements();
+        this.setupAccessibility();
+    }
+
+    // Mobile Menu Functionality
+    setupMobileMenu() {
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        if (mobileMenuBtn && navLinks) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                
+                // Animate hamburger menu
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.style.transform = navLinks.classList.contains('active') 
+                    ? 'rotate(90deg)' 
+                    : 'rotate(0deg)';
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!mobileMenuBtn.contains(e.target) && !navLinks.contains(e.target)) {
+                    navLinks.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        }
+    }
+
+    // Navbar Scroll Effects
+    setupNavbarEffects() {
+        const navbar = document.getElementById('navbar');
+        let lastScrollY = window.scrollY;
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            
+            if (currentScrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Hide/show navbar based on scroll direction
+            if (currentScrollY > lastScrollY && currentScrollY > 200) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollY = currentScrollY;
+        });
+    }
+
+    // Scroll-triggered animations
+    setupScrollAnimations() {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Add staggered animation for child elements
+                    const children = entry.target.querySelectorAll('.eligibility-item, .game-rule-card, .quick-link-btn');
+                    children.forEach((child, index) => {
+                        setTimeout(() => {
+                            child.style.opacity = '1';
+                            child.style.transform = 'translateY(0)';
+                        }, index * 100);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.animate-section').forEach(section => {
+            observer.observe(section);
+        });
+    }
+
+    // Section-specific animations
+    setupSectionAnimations() {
+        // Animate section numbers on scroll
+        const sectionNumbers = document.querySelectorAll('.section-number');
+        
+        const numberObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    this.animateNumber(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        sectionNumbers.forEach(number => {
+            numberObserver.observe(number);
+        });
+    }
+
+    // Animate number counter
+    animateNumber(element) {
+        const finalNumber = parseInt(element.textContent);
+        let currentNumber = 0;
+        const increment = finalNumber / 20;
+        
+        const timer = setInterval(() => {
+            currentNumber += increment;
+            if (currentNumber >= finalNumber) {
+                element.textContent = finalNumber;
+                clearInterval(timer);
+                // Add pulse effect
+                element.style.animation = 'pulse 0.6s ease-in-out';
+            } else {
+                element.textContent = Math.floor(currentNumber);
+            }
+        }, 50);
+    }
+
+    // Interactive element enhancements
+    setupInteractiveElements() {
+        // Add hover effects to cards
+        document.querySelectorAll('.section-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-8px) scale(1.01)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Enhanced eligibility items
+        document.querySelectorAll('.eligibility-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const icon = item.querySelector('i');
+                if (icon) {
+                    icon.style.transform = 'scale(1.2) rotate(360deg)';
+                    icon.style.color = '#10b981';
+                }
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                const icon = item.querySelector('i');
+                if (icon) {
+                    icon.style.transform = 'scale(1) rotate(0deg)';
+                }
+            });
+        });
+
+        // Game rule cards animation
+        document.querySelectorAll('.game-rule-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const lists = card.querySelectorAll('.game-rule-list li');
+                lists.forEach((li, index) => {
+                    setTimeout(() => {
+                        li.style.transform = 'translateX(8px)';
+                        li.style.color = '#1a1a1a';
+                    }, index * 50);
+                });
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                const lists = card.querySelectorAll('.game-rule-list li');
+                lists.forEach(li => {
+                    li.style.transform = 'translateX(0)';
+                    li.style.color = '#4b5563';
+                });
+            });
+        });
+
+        // Quick links enhanced interaction
+        document.querySelectorAll('.quick-link-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                btn.style.background = this.getRandomGradient();
+            });
+            
+            btn.addEventListener('mouseleave', () => {
+                // Reset to original gradient based on class
+                if (btn.classList.contains('gradient-mint-bg')) {
+                    btn.style.background = 'linear-gradient(135deg, #E6FFFA, #C6F6D5)';
+                } else if (btn.classList.contains('gradient-blue-bg')) {
+                    btn.style.background = 'linear-gradient(135deg, #EBF8FF, #BEE3F8)';
+                } else if (btn.classList.contains('gradient-rose-bg')) {
+                    btn.style.background = 'linear-gradient(135deg, #FED7E2, #FECACA)';
+                }
+            });
+        });
+    }
+
+    // Random gradient generator
+    getRandomGradient() {
+        const gradients = [
+            'linear-gradient(135deg, #E6FFFA, #C6F6D5)',
+            'linear-gradient(135deg, #EBF8FF, #BEE3F8)',
+            'linear-gradient(135deg, #FED7E2, #FECACA)'
+        ];
+        return gradients[Math.floor(Math.random() * gradients.length)];
+    }
+
+    // Accessibility enhancements
+    setupAccessibility() {
+        // Keyboard navigation for mobile menu
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const navLinks = document.getElementById('navLinks');
+                const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                
+                if (navLinks && navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    if (icon) icon.style.transform = 'rotate(0deg)';
+                }
+            }
+        });
+
+        // Focus management for interactive elements
+        document.querySelectorAll('.nav-link, .quick-link-btn').forEach(element => {
+            element.addEventListener('focus', () => {
+                element.style.outline = '2px solid #dc2626';
+                element.style.outlineOffset = '2px';
+            });
+            
+            element.addEventListener('blur', () => {
+                element.style.outline = 'none';
+            });
+        });
+
+        // Reduce motion for users with motion sensitivity
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('*').forEach(element => {
+                element.style.animationDuration = '0.01ms';
+                element.style.transitionDuration = '0.01ms';
+            });
+        }
+    }
+
+    // Smooth scroll to section (bonus feature)
+    scrollToSection(sectionId) {
+        const section = document.querySelector(`[data-section="${sectionId}"]`);
+        if (section) {
+            section.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    }
+
+    // Add floating particles effect (subtle)
+    addFloatingParticles() {
+        const particleCount = 5;
+        const body = document.body;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.style.cssText = `
+                position: fixed;
+                width: 4px;
+                height: 4px;
+                background: linear-gradient(45deg, #dc2626, #10b981);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: -1;
+                opacity: 0.6;
+                animation: float ${3 + Math.random() * 2}s ease-in-out infinite;
+                left: ${Math.random() * 100}vw;
+                top: ${Math.random() * 100}vh;
+                animation-delay: ${Math.random() * 2}s;
+            `;
+            body.appendChild(particle);
+        }
+    }
+}
+
+// Initialize when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+    new TatuMzukaTerms();
+    
+    // Console welcome message
+    console.log('%c🎲 TatuMzuka Terms & Conditions', 
+        'color: #dc2626; font-size: 16px; font-weight: bold;');
+    console.log('%cBuilt with ❤️ for responsible gaming', 
+        'color: #10b981; font-size: 12px;');
+});
+
+// Performance optimization: Debounce scroll events
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Smooth page transitions
+window.addEventListener('beforeunload', () => {
+    document.body.style.opacity = '0';
+    document.body.style.transform = 'translateY(-20px)';
+});
+
+// Easter egg: Konami code for special effect
+let konamiCode = [];
+const konamiSequence = [
+    'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
+    'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
+    'KeyB', 'KeyA'
+];
+
+document.addEventListener('keydown', (e) => {
+    konamiCode.push(e.code);
+    
+    if (konamiCode.length > konamiSequence.length) {
+        konamiCode.shift();
+    }
+    
+    if (JSON.stringify(konamiCode) === JSON.stringify(konamiSequence)) {
+        // Add special rainbow effect
+        document.body.style.background = 'linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3)';
+        document.body.style.backgroundSize = '400% 400%';
+        document.body.style.animation = 'rainbow 2s ease infinite';
+        
+        setTimeout(() => {
+            document.body.style.background = '#ffffff';
+            document.body.style.animation = 'none';
+        }, 5000);
+        
+        konamiCode = [];
+    }
+});
+
+// Add rainbow animation for easter egg
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes rainbow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+`;
+document.head.appendChild(style);
+
+
+
+
+
+
+//HOW TO PLAY SCRIPT 
+
+// Updated Mobile Menu Toggle (CSS-driven)
+function toggleMobileMenu() {
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileNav.classList.toggle('active'); // Use class instead of inline display
+}
+
+// Optimized Intersection Observer
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        entry.target.style.opacity = entry.isIntersecting ? '1' : '0';
+        entry.target.style.transform = entry.isIntersecting ? 'translateY(0)' : 'translateY(30px)';
+        if(entry.isIntersecting) triggerSectionAnimation(entry.target.dataset.section);
+    });
+}, { 
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+});
+
+// Fixed Phone Tilt Interaction
+document.addEventListener('DOMContentLoaded', () => {
+    const phones = document.querySelectorAll('.phone');
+    phones.forEach(phone => {
+        const baseTransform = 'rotateY(-15deg) rotateX(10deg)';
+        
+        phone.addEventListener('mousemove', (e) => {
+            const rect = phone.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width/2;
+            const y = e.clientY - rect.top - rect.height/2;
+            
+            phone.style.transform = `
+                ${baseTransform}
+                rotateX(${(y/rect.height)*5}deg) 
+                rotateY(${-(x/rect.width)*5}deg)
+            `;
+        });
+        
+        phone.addEventListener('mouseleave', () => {
+            phone.style.transform = baseTransform;
+        });
+    });
+});
+
+// Contained Confetti Effect
+function createConfetti() {
+    const phone = document.querySelector('#phone-step4 .phone-screen');
+    if (!phone) return;
+
+    for (let i = 0; i < 20; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti-particle'; // Added class for CSS control
+        confetti.style.cssText = `
+            background: ${['#dc2626','#fbbf24','#10b981','#3b82f6'][Math.floor(Math.random()*4)]};
+            left: ${Math.random()*100}%;
+            animation-delay: ${Math.random()*500}ms;
+            animation-duration: ${Math.random()*2+1}s;
+        `;
+        
+        phone.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+    }
+}
+
+// Stable Animation System
+function triggerSectionAnimation(sectionNumber) {
+    const animationMap = {
+        '2': animatePhoneStep1,
+        '3': animatePhoneStep2,
+        '4': animatePhoneStep3,
+        '5': animatePhoneStep4
+    };
+    if(animationMap[sectionNumber]) animationMap[sectionNumber]();
+}
+
+// Other functions remain similar but ensure:
+// 1. Use classList instead of direct style manipulation where possible
+// 2. Add CSS transitions through classes rather than inline styles
+// 3. Contain animations within their parent containers
