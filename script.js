@@ -274,3 +274,252 @@ document.addEventListener('DOMContentLoaded', function() {
     input.addEventListener('blur', () => input.style.transform = 'scale(1)');
   });
 });
+
+
+
+//SCRIPT FOT RESULTS TAB
+// ===============================
+// TATUMZUKA RESULTS - JAVASCRIPT
+// ===============================
+
+// Mobile menu toggle
+function toggleMobileMenu() {
+    const mobileNav = document.getElementById('mobile-nav');
+    if (mobileNav.style.display === 'none' || mobileNav.style.display === '') {
+        mobileNav.style.display = 'block';
+    } else {
+        mobileNav.style.display = 'none';
+    }
+}
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', function(event) {
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileBtn = document.querySelector('.mobile-menu-btn');
+    
+    if (!mobileNav.contains(event.target) && !mobileBtn.contains(event.target)) {
+        mobileNav.style.display = 'none';
+    }
+});
+
+// Next draw countdown timer
+function updateNextDrawTime() {
+    const nextDrawElement = document.getElementById('nextDraw');
+    if (!nextDrawElement) return;
+    
+    const now = new Date();
+    const nextHour = new Date(now);
+    nextHour.setHours(now.getHours() + 1, 0, 0, 0);
+    
+    const timeDiff = nextHour - now;
+    const minutes = Math.floor(timeDiff / (1000 * 60));
+    
+    if (minutes > 0) {
+        nextDrawElement.textContent = `${nextHour.getHours()}:00`;
+        const winnerCountElement = nextDrawElement.parentElement.querySelector('.winner-count');
+        if (winnerCountElement) {
+            winnerCountElement.textContent = `In ${minutes} minute${minutes !== 1 ? 's' : ''}`;
+        }
+    }
+}
+
+// Smooth scrolling for anchor links
+function setupSmoothScrolling() {
+    const links = document.querySelectorAll('a[href^="#"]');
+    
+    links.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+}
+
+// Add loading animation to buttons
+function setupButtonAnimations() {
+    const buttons = document.querySelectorAll('.btn-primary, .btn-play-now');
+    
+    buttons.forEach(button => {
+        button.addEventListener('click', function() {
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+        });
+    });
+}
+
+// Simulate live updates (for demo)
+function simulateLiveUpdates() {
+    setInterval(() => {
+        // This would normally fetch real data from an API
+        console.log('Checking for new results...');
+    }, 30000); // Check every 30 seconds
+}
+
+// Initialize page functionality
+function initializePage() {
+    updateNextDrawTime();
+    setupSmoothScrolling();
+    setupButtonAnimations();
+    simulateLiveUpdates();
+    
+    // Update countdown every minute
+    setInterval(updateNextDrawTime, 60000);
+    
+    console.log('TatuMzuka Results page initialized successfully!');
+}
+
+// Wait for DOM to be fully loaded
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializePage);
+} else {
+    initializePage();
+}
+
+// Handle window resize for responsive adjustments
+window.addEventListener('resize', function() {
+    const mobileNav = document.getElementById('mobile-nav');
+    if (window.innerWidth > 768) {
+        mobileNav.style.display = 'none';
+    }
+});
+
+// Add some visual feedback for interactive elements
+document.addEventListener('DOMContentLoaded', function() {
+    // Add hover effects to interactive elements
+    const interactiveElements = document.querySelectorAll('.history-item, .prize-card');
+    
+    interactiveElements.forEach(element => {
+        element.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+        });
+        
+        element.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+});
+
+
+
+//SCRIPT FOR WINNERS TAB
+
+// Winners Page JavaScript
+
+// Mobile menu toggle
+function toggleMobileMenu() {
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileNav.style.display = mobileNav.style.display === 'block' ? 'none' : 'block';
+}
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', function(event) {
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    
+    if (!mobileNav.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+        mobileNav.style.display = 'none';
+    }
+});
+
+// Smooth scrolling for internal links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// Add animation on scroll
+function addScrollAnimation() {
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe all cards and sections
+    document.querySelectorAll('.stat-card, .winner-item, .story-card, .winners-card, .daily-winners-card, .cta-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+}
+
+// Initialize animations when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    addScrollAnimation();
+    
+    // Add stagger effect to winner items
+    const winnerItems = document.querySelectorAll('.winner-item');
+    winnerItems.forEach((item, index) => {
+        setTimeout(() => {
+            item.style.animationDelay = `${index * 0.1}s`;
+        }, 100);
+    });
+});
+
+// Add hover effects to interactive elements
+document.addEventListener('DOMContentLoaded', function() {
+    // Add ripple effect to buttons
+    const buttons = document.querySelectorAll('.btn-play-now');
+    buttons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.classList.add('ripple');
+            
+            this.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+    });
+});
+
+// Update winner statistics in real-time (simulation)
+function updateWinnerStats() {
+    const totalWinners = document.querySelector('.stat-card h3');
+    if (totalWinners && totalWinners.textContent.includes('2,847')) {
+        let count = 2847;
+        setInterval(() => {
+            if (Math.random() > 0.7) { // 30% chance to increment
+                count++;
+                totalWinners.textContent = count.toLocaleString();
+            }
+        }, 30000); // Update every 30 seconds
+    }
+}
