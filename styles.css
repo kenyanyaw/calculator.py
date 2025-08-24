@@ -1622,7 +1622,7 @@ body {
 }
 
 .stat-card {
-    background: white;
+    background: linear-gradient(135deg, #E6FFFA, #C6F6D5);
     padding: 40px 30px;
     border-radius: 20px;
     text-align: center;
