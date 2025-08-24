@@ -9,7 +9,9 @@
 <body>
   <!-- HEADER -->
   <header>
-    <div class="logo"><img src="2025-08-22 (2).png"></div>
+    <div class="logo">
+    <img src="2025-08-24 (1).png">
+  </div>
     <nav>
       <a href="#">Home</a>
       <a href="#">Results</a>
@@ -20,25 +22,31 @@
     </nav>
   </header>
 
-  <!-- HERO SECTION -->
+  <<!-- HERO SECTION -->
   <section class="hero">
     <div class="left">
-      <h1>WIN BIG <br><span>from as little as 10BOB!</span></h1>
-      <img src="2025-08-23 (6).png" style="align-items:center; border-left:20px;">
+      <img src="2025-08-24 (2).png" style="align-items:center; border-left:20px;">
     </div>
-    <div class="right">
-      <h3>DRAW EVERY 30 MINUTES</h3>
-      <input type="text" placeholder="+254 Mobile Phone Number">
-      <h4>What are your 3 lucky numbers?</h4>
-      <div class="numbers">
-        <input type="number" min="0" max="9">
-        <input type="number" min="0" max="9">
-        <input type="number" min="0" max="9">
-      </div>
-      <input type="number" placeholder="KSH 10 min stake">
-      <button onclick="playNow()">PLAY NOW</button>
+    <div class="tatua-playbox">
+  <div class="left">
+    <img src="2025-08-24 (2).png" alt="TatuaMzuka Logo" class="logo-img">
+  </div>
+  <form class="play-form" onsubmit="playNow(); return false;">
+    <div class="number-inputs">
+      <label for="digit1">Enter your numbers:</label>
+      <input id="digit1" type="number" min="0" max="9" required>
+      <input id="digit2" type="number" min="0" max="9" required>
+      <input id="digit3" type="number" min="0" max="9" required>
     </div>
-  </section>
+    <div class="stake-input">
+      <input type="number" min="10" step="10" placeholder="Enter stake (min KSH 10)" required>
+    </div>
+    <button type="submit" class="play-btn">PLAY NOW</button>
+  </form>
+</div>
+
+    </section>
+
 
   <!-- INFO SECTION -->
   <section class="info">
@@ -46,7 +54,6 @@
     <p>Pick your 3 lucky numbers from 0-9 to win <b>300x</b> your money.</p>
     <img src="2025-08-23.png">
   </section>
-
   <!-- HOW TO PLAY -->
   <section class="how-to-play">
     <h2>How to Play</h2>
@@ -111,25 +118,23 @@
 
     <!-- Center Info -->
     <div class="footer-center">
-      <h4>TATUA3 KENYA</h4>
+      <h4>TATUAMZUKA</h4>
       <div class="footer-social">
         <a href="#" aria-label="Facebook">
-          <img src="social_facebook.svg" alt="Facebook logo" />
+          <img src="facebook.png" alt="Facebook.png" />
         </a>
         <a href="#" aria-label="Twitter">
-          <img src="social_twitter.svg" alt="Twitter logo" />
+          <img src="X.png" alt="Twitter logo" />
         </a>
         <a href="#" aria-label="Instagram">
-          <img src="social_instagram.svg" alt="Instagram logo" />
+          <img src="instagram.png" alt="Instagram logo" />
         </a>
         <a href="#" aria-label="YouTube">
-          <img src="social_youtube.svg" alt="YouTube logo" />
+          <img src="youtube.png" alt="YouTube logo" />
         </a>
       </div>
       <div class="footer-copy">
-        <p>COPYRIGHT © Dynamic Mobile Communications.</p>
-        <p>Licensed to operate in Kenya by the BCLB. License No.0001326</p>
-        <p><span class="footer-warning">Adults Only 18+</span></p>
+        <p><span class="footer-warning">Adults Only</span></p>
       </div>
     </div>
 

@@ -5,7 +5,7 @@ body {
 }
 
 header {
-  background: #e4002b;
+  background:red;
   color: white;
   padding: 10px;
   display: flex;
@@ -32,14 +32,15 @@ header nav a {
   display: flex;
   justify-content: space-between;
   padding: 100px;
-  background: #e4002b;
+  background: red;
 }
 
 .hero .left img {
   border: 3px solid yellow;   /* yellow border around image */
   border-radius: 8px;         /* rounded corners */
   display: block;             /* removes extra bottom spacing */
-  max-width: 100%;            /* keeps image responsive */
+  max-width: 100%;
+  margin-left: 10px;            /* keeps image responsive */
 }
 .hero .left {
   max-width: 50%;
@@ -57,32 +58,70 @@ header nav a {
   align-items: center;
 }
 
-.hero .right {
-  background: #ffcc00;
-  padding: 20px;
-  border-radius: 10px;
-  border-right:80px;
+.tatua-playbox {
+  display: flex;
   align-items: center;
+  gap: 30px;
+  padding: 24px;
+  background: #fffbe7;
+  border-radius: 18px;
+  box-shadow: 0 6px 32px rgba(0,0,0,0.12);
+  max-width: 480px;
+  margin: 24px auto;
 }
 
-.hero .right input {
+.left .logo-img {
+  width: 100px;
   display: block;
-  margin: 10px 0;
-  padding: 10px;
-  width: 100%;
-  border: none;
-  border-radius: 5px;
+  margin: 0 auto;
 }
 
-.hero .right button {
-  width: 100%;
-  padding: 12px;
-  background: #e4002b;
-  color: white;
+.play-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.number-inputs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.number-inputs label {
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.number-inputs input[type="number"], .stake-input input[type="number"]  {
+  width: 40px;
+  padding: 6px;
   font-size: 18px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  text-align: center;
+}
+
+.stake-input input[type="number"] {
+  width: 170px;
+  margin-top: 8px;
+}
+
+.play-btn {
+  background: #FF6F00;
+  color: #fff;
   border: none;
-  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 7px;
   cursor: pointer;
+  margin-top: 10px;
+  transition: background-filler 0.2s ease, transform 0.2s ease;
+}
+.play-btn:hover {
+  backface-visibility: #0057ff;
 }
 
 .info {
