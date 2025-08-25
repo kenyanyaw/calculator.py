@@ -972,3 +972,5 @@ function triggerSectionAnimation(sectionNumber) {
 // 1. Use classList instead of direct style manipulation where possible
 // 2. Add CSS transitions through classes rather than inline styles
 // 3. Contain animations within their parent containers
+// TatuMzuka Lottery Game - JavaScript
+
